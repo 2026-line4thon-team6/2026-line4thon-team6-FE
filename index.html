@@ -15,20 +15,7 @@
     <!-- 라이트 화면만 디자인되어 있다. 삼성 인터넷 · 크롬(안드로이드)의 강제 다크모드가 색을 바꾸지 않게 한다 -->
     <meta name="color-scheme" content="light only" />
     <title>붕붕어스</title>
-    <!-- Adobe Fonts (210 Mamablock) — 동적 서브셋 킷이라 스크립트 임베드만 가능 -->
-    <!-- 킷 스크립트가 받는 글꼴(use.typekit.net) · 사용량 기록(p.typekit.net) 서버와 미리 연결해 둔다 -->
-    <link rel="preconnect" href="https://use.typekit.net" crossorigin />
-    <link rel="preconnect" href="https://p.typekit.net" crossorigin />
-    <script>
-      (function(d) {
-        var config = {
-          kitId: 'upw8sqh',
-          scriptTimeout: 3000,
-          async: true
-        },
-        h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
-      })(document);
-    </script>
+    <!-- Adobe Fonts(210 Mamablock) 킷은 홈에서만 쓰므로 여기서 받지 않는다 (src/utils/adobeFonts.ts) -->
   </head>
   <body>
     <div id="root"></div>
