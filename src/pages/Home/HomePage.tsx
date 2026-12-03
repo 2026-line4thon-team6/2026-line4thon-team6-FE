@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import themeIcon from '@/assets/images/info/theme-palm.svg'
 import trafficIcon from '@/assets/images/info/traffic-car.svg'
 import weatherIcon from '@/assets/images/info/weather-sunny.svg'
@@ -18,6 +19,7 @@ import useDragScroll from '@/hooks/useDragScroll'
 import type { PendingSummary } from '@/hooks/usePendingCards'
 import type { HomeSummary } from '@/types/home'
 import type { PlaceCategory, PlaceSummary } from '@/types/place'
+import { loadAdobeFonts } from '@/utils/adobeFonts'
 import type { TimeOfDay } from '@/utils/timeOfDay'
 import styles from './HomePage.module.scss'
 
@@ -80,6 +82,8 @@ function HomePage({
 }: HomePageProps) {
   const categoryDrag = useDragScroll<HTMLUListElement>()
   const spotDrag = useDragScroll<HTMLUListElement>()
+  // D+일수 글꼴(Adobe Fonts)은 홈에서만 쓴다. 로그인 화면 등에서는 받지 않고 홈이 열릴 때 붙인다
+  useEffect(() => loadAdobeFonts(), [])
   const { nickname, mascotName, daysTogether, unreadNotificationCount, context } = home
   const visibleSpots = (places ?? []).slice(0, MAX_SPOTS)
 
